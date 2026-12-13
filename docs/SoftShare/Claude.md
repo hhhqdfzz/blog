@@ -68,8 +68,7 @@ binzz@C7VF:/media/binzz/2CF0A71EF0A6ECF0/HuihuiHanProjects/bash$
 ```
 这样就不需要担心下次找不到这段对话的问题。只是我下次想恢复其他对话呢？我也不记得这些对话的 ID 啊。那么就直接`claude --resume`，在界面中选择即可，如下图所示。
 
-![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/2df9681ddf82496f8025e1b5504810b4.png#pic_center)
-
+![`claude --resume`显示的session记录](assets/claude-1.png)
 
 咦！我原来进行过这么多对话！看起来太乱了！只是我当时没有“对话”这个概念。我想删掉一些。可惜官方并没有给出CLI版本删除对话的功能，只能手动删除相关文件了，如下。
 
