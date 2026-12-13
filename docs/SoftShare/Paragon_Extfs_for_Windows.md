@@ -17,7 +17,7 @@ description: 帮助 Windows 系统读取 extfs 文件系统
 
 | 适用系统 | 类型 | 标签 |
 | --- | --- | --- |
-| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }}
+| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }} |
 
 ---
 

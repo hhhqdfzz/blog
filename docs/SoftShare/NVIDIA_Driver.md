@@ -13,7 +13,7 @@ description: NVIDIA 显卡驱动
 
 | 适用系统 | 类型 | 标签 |
 | --- | --- | --- |
-| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }}
+| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }} |
 
 ---
 

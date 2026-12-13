@@ -15,10 +15,9 @@ description: 虚拟机软件
 
 | 适用系统 | 类型 | 标签 |
 | --- | --- | --- |
-| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }}
+| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }} |
 
-
-
+---
 
 ## .vdi 文件
 .vdi 文件是 VirtualBox 最早的虚拟磁盘文件格式，也最常用。打开虚拟机设置的“存储”一项，可以发现虚拟机的系统储存在 .vdi 文件中，相当于实体机的系统安装在硬盘。

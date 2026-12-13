@@ -14,9 +14,9 @@ description: 矢量图绘制
 
 | 适用系统 | 类型 | 标签 |
 | --- | --- | --- |
-| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }}
+| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }} |
 
-
+---
 
 ## 插入LaTeX公式
 [参考链接](https://inkscape.org/zh-hans/learn/tutorials/latex/)
