@@ -49,23 +49,32 @@ export type NavEntry = LinkEntry | DirEntry | GroupEntry
 
 export const NAV: NavEntry[] = [
   { text: 'Home', link: '/' },
-  { dir: 'SoftShare' },
   {
     text: '操作系统',
     items: [
       // 不指定 navText时，取 index.md 的标题
-      { dir: 'WindowsNotes', navText: 'Windows 笔记' }, 
+      { dir: 'OS/Windows', navText: 'Windows' }, 
       // 有子导航的导航，需要指定 text 和 items。items的元素也可以是有子导航的导航，形成多级嵌套。
       {
         text: 'Linux',
         items: [
-          { dir: 'LinuxBasis'},
-          { dir: 'Server'},
+          { dir: 'OS/LinuxBasis'},
+          { dir: 'OS/Server'},
         ]
       },
-      { dir: 'macOS' },
+      { dir: 'OS/macOS' },
     ],
   },
+  { 
+    text: '开发', 
+    items: [
+      { dir: 'Development/Git' },
+      { dir: 'Development/cfgfiles', navText: '配置文件' },
+      { dir: 'Development/Python' },
+      { dir: 'Development/JavaScript' },
+    ] 
+  },
+  { dir: 'SoftShare' },
 ]
 
 // ── 以下为自动派生，不要手动改 ──

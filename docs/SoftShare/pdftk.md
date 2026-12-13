@@ -45,6 +45,4 @@ $ tldr pdftk
 
   - Interleave two PDFs with one-sided scans of a two-sided document, where the backs were scanned back to front:
     pdftk A=path/to/fronts.pdf B=path/to/backs.pdf shuffle A1-end Bend-1 output path/to/output.pdf
-
-$
 ```

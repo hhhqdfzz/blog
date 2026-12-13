@@ -1,5 +1,5 @@
 ---
-title: Clash Verge 教程
+title: Clash Verge
 alias: [clash, clash-verge, clv]
 os: [Windows, Linux, macOS]
 category: [Network]
@@ -30,11 +30,10 @@ description: 代理工具
 ### 系统代理的开关对系统网络设置的影响
 开启或关闭系统代理后，Clash Verge 会修改系统相应的环境变量，这些变量的值，一是可以在系统终端查看，二是在软件设置中，使用复制环境变量的功能，以前者为例：
 ```bash
-binzz@C7VF:~$ echo -e "HTTP_PROXY=${HTTP_PROXY}\nHTTPS_PROXY=${HTTPS_PROXY}\nALL_PROXY=${ALL_PROXY}"
+$ echo -e "HTTP_PROXY=${HTTP_PROXY}\nHTTPS_PROXY=${HTTPS_PROXY}\nALL_PROXY=${ALL_PROXY}"
 HTTP_PROXY=http://127.0.0.0:7897/
 HTTPS_PROXY=http://127.0.0.0:7897/
 ALL_PROXY=socks://127.0.0.0:7897/
-binzz@C7VF:~$
 ```
 
 其中，`127.0.0.0` 表示本地IP地址，`7897` 表示代理端口。

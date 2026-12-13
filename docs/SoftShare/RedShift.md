@@ -19,8 +19,10 @@ description: 调整屏幕色温，可作为夜灯
 
 ## 用法
 Adjust the color temperature of a screen according to its surroundings.
-  Note: Redshift does not support Wayland.
-  More information: https://manned.org/redshift.
+
+Note: Redshift does not support Wayland.
+
+[More information](https://manned.org/redshift)
 
 - 根据配置文件 `~/.config/redshift.conf` 调整屏幕色温
     ```bash

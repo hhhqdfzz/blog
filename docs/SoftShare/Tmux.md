@@ -1,10 +1,10 @@
 ---
 title: Tmux
 alias: [tmux]
-os: [Linux, macOS]
+os: [Windows, Linux, macOS]
 category: [Development]
 tags: [Terminal Multiplexer] 
-description: 终端复用工具。
+description: 终端复用工具
 ---
 
 # {{ $frontmatter.title }}
@@ -19,6 +19,9 @@ description: 终端复用工具。
 
 [参考教程](https://www.runoob.com/linux/linux-comm-tmux.html)
 ```bash
+# Windows
+winget install tmux-windows
+
 # Debian 系的 Linux
 sudo apt install tmux
 

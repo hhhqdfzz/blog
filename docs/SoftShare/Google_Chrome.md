@@ -1,5 +1,5 @@
 ---
-title: Google Chrome 浏览器
+title: Google Chrome
 alias: [chrome, google_chrome]
 os: [Windows, Linux, macOS]
 category: [Network]

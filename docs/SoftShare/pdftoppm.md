@@ -4,7 +4,7 @@ alias: [pdftoppm]
 os: [Linux]
 category: [Office]
 tags: [PDF, Processing]
-description: PDF 转图片
+description: PDF转图片
 ---
 
 # {{ $frontmatter.title }}
@@ -42,6 +42,4 @@ $ tldr pdftoppm
 
   - Generate a PNG file instead a PPM file:
     pdftoppm -png path/to/file.pdf image_name_prefix
-
-$ 
 ```

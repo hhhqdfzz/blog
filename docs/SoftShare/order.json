@@ -1,0 +1,54 @@
+[
+  {
+    "text": "多重剪贴板",
+    "items": [
+      "maccy.md",
+      "Diodon.md"
+    ]
+  },
+  {
+    "text": "PDF 工具",
+    "items": [
+      "pdftoppm.md",
+      "img2pdf.md",
+      "pdftk.md"
+    ]
+  },
+  {
+    "text": "NVIDIA",
+    "items": [
+      "NVIDIA_Driver.md",
+      "NVIDIA_CUDA.md"
+    ]
+  },
+  {
+    "text": "文本编辑器",
+    "items": [
+      {
+        "text": "轻量",
+        "items": [
+          "nano.md",
+          "vim.md"
+        ]
+      },
+      "Visual_Studio_Code.md"
+    ]
+  },
+  "便携式软件推荐.md",
+  "Clash_Verge.md",
+  "Claude.md",
+  "Google_Chrome.md",
+  "Inkscape.md",
+  "Manggo.md",
+  "Oracle_VirtualBox.md",
+  "Paragon_Extfs_for_Windows.md",
+  "RedShift.md",
+  "ScreenKey.md",
+  "Snipaste.md",
+  "LaTeX.md",
+  "tldr.md",
+  "Tmux.md",
+  "VLC.md",
+  "WPS.md",
+  "XScreenSaver.md"
+]

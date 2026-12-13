@@ -21,7 +21,7 @@ description: 矢量图绘制
 ## 插入LaTeX公式
 [参考链接](https://inkscape.org/zh-hans/learn/tutorials/latex/)
 
-如果仅仅需要实现在Inkscape中插入LaTeX公式，按下面的做，实现最小化安装，如果已经安装了[TeX Live](#texlive)，请跳过这一步。
+如果仅仅需要实现在Inkscape中插入LaTeX公式，按下面的做，实现最小化安装，如果已经安装了[LaTeX编译引擎](LaTeX.md)，请跳过这一步。
 ```bash
 sudo apt install texlive-base texlive-latex-recommended texlive-latex-extra pstoedit
 ```

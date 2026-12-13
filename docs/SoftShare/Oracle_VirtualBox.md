@@ -175,7 +175,7 @@ VBoxManage modifymedium disk to_shrink_dynamic.vdi --compact
 ## 虚拟机网络设置
 如果宿主机可以科学上网，想让虚拟机也能科学上网的话，除了在虚拟机上像宿主机那样使用 VPN 外，还有一种方法是，在虚拟机上配置网络代理。
 
-首先，你需要阅读 [Clash_Verge 一节](Clash_Verge.md)，了解 Clash_Verge 这类代理工具实现 VPN 的工作原理。根据 [Clash_Verge 一节](Clash_Verge.md)，我们需要获取宿主机的 IP 地址和端口号，然后填入虚拟机的网络代理设置中。端口号容易解决，在宿主机上的代理工具或网络代理设置中找。下面介绍获取IP地址的方法。
+首先，你需要阅读 [Clash Verge 一节](Clash_Verge.md)，了解 Clash Verge 这类代理工具实现 VPN 的工作原理。根据 [Clash Verge 一节](Clash_Verge.md)，我们需要获取宿主机的 IP 地址和端口号，然后填入虚拟机的网络代理设置中。端口号容易解决，在宿主机上的代理工具或网络代理设置中找。下面介绍获取IP地址的方法。
 
 ::: danger 免责声明
 科学上网、VPN等技术只是为了访问网站的方便，若因查看本文档而利用这一点从事任何违法活动，笔者不承担任何责任！！！
@@ -362,8 +362,11 @@ VBoxManage closemedium disk {15cc8ced-557c-4cd4-b70c-d59ba911ffc7} --delete
 
 ## 常见问题
 ### Virtualbox 虚拟机启动错误 {#Virtualbox虚拟机启动错误}
-**报错内容**：AMD-V is beingused by anotherhypervisor(VERR SVM IN USE).
+**报错内容**：
+```
+AMD-V is beingused by anotherhypervisor(VERR SVM IN USE).
 VirtualBox can'tenable the AMD-Vextension.Pleasedisable the KyMkernel extensionrecompile yourkernel and reboot(VERR SVM IN USE).
+```
 
 **原因分析**：KVM 虚拟化模块占用了 AMD-V 硬件虚拟化扩展，导致 VirtualBox 无法获取硬件虚拟化权限。相关概念见韩会会 Linux 笔记的“内核与模块”一章。
 
@@ -487,7 +490,7 @@ VirtualBox can'tenable the AMD-Vextension.Pleasedisable the KyMkernel extensionr
 
 ### 导出虚拟电脑导致磁盘爆满 {#导出虚拟电脑导致磁盘爆满}
 #### 问题描述
-首先按照[缩容](#缩容)的方法，将 `/home/binzz/VirtualBox VMs/KUbuntu26/KUbuntu.vdi` 缩容，然后：
+首先按照[缩容](#缩容)的方法，将 `~/VirtualBox VMs/KUbuntu26/KUbuntu.vdi` 缩容，然后：
 
 ```bash
 binzz@C7VF:~$ VBoxManage showmediuminfo "/home/binzz/VirtualBox VMs/KUbuntu26/KUbuntu.vdi" 
@@ -529,7 +532,7 @@ binzz@C7VF:~$
 现在宿主机的空间才恢复如初了，只是还没有解决导出的 .ova 文件过大的问题，甚至超出了.vdi文件的容量。
 
 #### 解决方法
-放弃导出 `.ova`，改为克隆 `.vdi` 文件（详情见[复制.vdi文件](#复制.vdi文件)章节）：
+放弃导出 `.ova`，改为克隆 `.vdi` 文件（详情见 [复制.vdi文件](#复制.vdi文件) 章节）：
 ```bash
 VBoxManage clonehd source.vdi destination.vdi
 ```

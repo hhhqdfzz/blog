@@ -20,4 +20,4 @@ description: 截图贴屏
 
 ---
 
-对于Linux版本，只有AppImage格式，想了解AppImage的使用方法，请参考韩会会的 Linux 笔记中的“软件包类型”一章。
+对于Linux版本，只有AppImage格式，想了解AppImage的使用方法，请参考[本博客《Linux基础》的 .AppImage 一节](../OS/LinuxBasis/软件包管理.md#appimage)。

@@ -4,7 +4,7 @@ alias: [nvidia-cuda, cuda]
 os: [Windows, Linux]
 category: [Development]
 tags: [Graphics, CUDA, Parallel Computing, GPU] 
-description: NVIDIA推出的一种并行计算平台和编程模型。
+description: NVIDIA推出的一种并行计算平台和编程模型
 ---
 
 # {{ $frontmatter.title }}
@@ -17,6 +17,7 @@ description: NVIDIA推出的一种并行计算平台和编程模型。
 
 ---
 
+## 安装
 
 [安装参考](https://blog.csdn.net/Sihang_Xie/article/details/127347139)
 
@@ -57,3 +58,12 @@ binzz@C7VF:~$
 
 选择最接近的版本（我这里是24.04），出现了 Installer Type 选项，其中只有 `runfile(local)` 是与 Ubuntu 版本无关的，所以选择`runfile(local)`就可以了，然后按照选择后提供的安装方法安装 CUDA 就可以了！
 
+
+## 查看已安装的版本
+```pwsh
+nvcc -V
+```
+
+## 使用场景1：PyTorch
+不要直接使用 `pip install torch` 安装，因为这样读取的是 PyPI 的索引，而 PyPI 索引中只有 CPU 版本，用不了 CUDA。
+请在 https://pytorch.org/get-started/locally/ 的指引下安装。

@@ -1,18 +1,19 @@
+# For dists, temporary files, or secrets
 node_modules/
 .env
-dist/
+.vscode/
 
-docs/.vitepress/cache/
-docs/.vitepress/config_*.mts
-docs/api-examples.md
-docs/markdown-examples.md
-docs/Server/参考FRP配置/
-docs/WindowsNotes/01-磁盘管理与关机优化完全指南.md
+# For macOS
+**/.DS_Store
 
 # For AI
 .claude/
 CLAUDE.md
 .workbuddy/
 
-# For macOS
-**/.DS_Store
+# For the `docs` directory
+docs/.vitepress/cache/
+docs/.vitepress/.temp/
+docs/.vitepress/dist/
+docs/.vitepress/config_*.mts
+docs/OS/Server/参考FRP配置/

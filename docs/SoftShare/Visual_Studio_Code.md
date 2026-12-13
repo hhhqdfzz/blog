@@ -1,5 +1,5 @@
 ---
-title: Visual Studio Code 笔记
+title: Visual Studio Code
 alias: [code, vscode]
 os: [Windows, Linux, macOS]
 category: [Development]

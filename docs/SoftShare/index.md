@@ -1,8 +1,5 @@
 ---
 title: 实用软件分享
-next: 
-    text: Clash Verge
-    link: /SoftShare/Clash_Verge
 ---
 
 # {{ $frontmatter.title }}

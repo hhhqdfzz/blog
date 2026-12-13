@@ -3,6 +3,8 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 import fs from 'fs'
 import path from 'path'
 import { CONTENT_DIRS, buildNav, extractScalar, resolveDirTitle, type DirEntry } from './content.config'
+import { buildSidebarFromOrder, type SidebarItem } from './order'
+import { SIDEBAR_STYLE, sidebarStyleCss } from './sidebar.config'
 
 // 如果2、3行有红色波浪线，尝试运行 `npm i --save-dev @types/node`
 
@@ -32,13 +34,14 @@ const env = loadEnv(path.resolve(process.cwd(), '.env'))
 const bilibiliIcon = fs.readFileSync( path.resolve(process.cwd(), 'docs/bilibili.svg'), 'utf-8')
 
 // ── 自动生成 sidebar ──
-// 扫描 docs/<dir>/ 下所有 .md 文件，从 frontmatter 中读取 title 自动生成侧边栏条目
-// index.md 固定显示为"首页"，其 frontmatter title 用作侧边栏分类标题
-function autoSidebar(cfg: DirEntry): { text: string; items: Array<{ text: string; link: string }> } {
+// 扫描 docs/<dir>/ 下所有 .md 文件，从 frontmatter 中读取 title 自动生成侧边栏条目。
+// 目录内有 order.json（严格 JSON）时，顺序与分组完全由它决定；
+// 没有则全部按拼音序，不创建文件。index.md 恒置顶。
+function autoSidebar(cfg: DirEntry): SidebarItem[] {
   const docsDir = path.resolve(process.cwd(), 'docs')
   const fullDir = path.join(docsDir, cfg.dir)
 
-  if (!fs.existsSync(fullDir)) return { text: resolveDirTitle(cfg.dir), items: [] }
+  if (!fs.existsSync(fullDir)) return [{ text: resolveDirTitle(cfg.dir), items: [] }]
 
   const mdFiles = fs.readdirSync(fullDir).filter(f => f.endsWith('.md'))
 
@@ -46,22 +49,35 @@ function autoSidebar(cfg: DirEntry): { text: string; items: Array<{ text: string
   const sectionText = resolveDirTitle(cfg.dir)
 
   // 为每个 .md 文件生成侧边栏条目
+  // 注意：index.md 的页面路由是 /<dir>/，不是 /<dir>/index。
+  // VitePress 的 usePrevNext 用 isActive()（会把 index.md 规范化成 /<dir>/）
+  // 匹配侧边栏链接；写成 /<dir>/index 会匹配失败，导致目录首页的
+  // 「下一篇」错误地指回自己，形成死链。
   const items = mdFiles.map(file => {
     const name = path.basename(file, '.md')
     const content = fs.readFileSync(path.join(fullDir, file), 'utf-8')
     const title = extractScalar(content, 'title')
     const text = name === 'index' ? '首页' : (title || name)
-    return { text, link: `/${cfg.dir}/${name}` }
+    return { text, name }
   })
 
-  // index 排最前，其余按中文拼音排序
-  items.sort((a, b) => {
-    if (a.link.endsWith('/index')) return -1
-    if (b.link.endsWith('/index')) return 1
+  // 顺序与分组：order.json 优先；缺失时回退为纯拼音序
+  const grouped = buildSidebarFromOrder(fullDir, cfg.dir, sectionText, items)
+  if (grouped) return grouped
+
+  const sorted = [...items].sort((a, b) => {
+    if (a.name === 'index') return -1
+    if (b.name === 'index') return 1
     return a.text.localeCompare(b.text, 'zh')
   })
 
-  return { text: sectionText, items }
+  return [{
+    text: sectionText,
+    items: sorted.map(({ text, name }) => ({
+      text,
+      link: `/${cfg.dir}/${name === 'index' ? '' : name}`,
+    })),
+  }]
 }
 
 // ── 递归版导航组件 ──
@@ -93,6 +109,46 @@ function recursiveNavPlugin() {
   }
 }
 
+// order.json 是运行时 fs 读取的，不在 VitePress 的 configDeps 里。
+// 监听它并转发 change 事件给 config.mts，dev 服务器才会重新读取侧边栏配置。
+function orderHotReloadPlugin() {
+  const configFile = path.resolve(process.cwd(), 'docs/.vitepress/config.mts')
+  const docRoot = path.resolve(process.cwd(), 'docs')
+
+  return {
+    name: 'blog:order-hot-reload',
+    configureServer(server: { watcher: any }) {
+      const orderFiles = () => new Set(
+        CONTENT_DIRS.map(dir => path.join(docRoot, dir.dir, 'order.json'))
+      )
+      let watched = orderFiles()
+      for (const file of watched) server.watcher.add(file)
+
+      const forward = (changed: string) => {
+        if (watched.has(path.resolve(changed))) {
+          watched = orderFiles()
+          server.watcher.emit('change', configFile)
+        }
+      }
+      server.watcher.on('change', forward)
+      server.watcher.on('add', forward)
+      server.watcher.on('unlink', forward)
+    },
+  }
+}
+
+// 把 sidebar.config.ts 的全局外观配置编译成 CSS 注入每个页面，
+// order.json 里的 bold / divider 字段则通过 text 上的 class 做分组级覆盖。
+function sidebarStylePlugin() {
+  const css = sidebarStyleCss(SIDEBAR_STYLE)
+  return {
+    name: 'blog:sidebar-style',
+    transformIndexHtml(html: string) {
+      return html.replace('</head>', `<style data-sidebar-style>${css}</style></head>`)
+    },
+  }
+}
+
 export default withMermaid(defineConfig({
   title: "韩会会-QDFZZ. 的博客",
   description: "想写啥就写啥。",
@@ -100,11 +156,24 @@ export default withMermaid(defineConfig({
   lastUpdated: true, // 显示最后更新时间
   base: `/${BASE_NAME}/`,
 
+  // VitePress 自行渲染页面 HTML，不走 Vite 的 transformIndexHtml；
+  // 这里用 VitePress 的 transformHtml 钩子注入侧边栏外观样式。
+  transformHtml: html => html.replace(
+    '</head>',
+    `<style data-sidebar-style>${sidebarStyleCss(SIDEBAR_STYLE)}</style></head>`
+  ),
+
   // ⬇️ 用自定义组件替换默认主题的菜单组件
   // 默认主题的 VPMenu 把分组渲染成一行静态标题，无法再往下分；
   // 这里替换成级联面板实现，让 content.config.ts 里的 NAV 可以写任意层数。
   vite: {
-    plugins: [recursiveNavPlugin()],
+    plugins: [recursiveNavPlugin(), sidebarStylePlugin(), orderHotReloadPlugin()],
+    // mermaid 是运行时动态加载的深层依赖，Vite 依赖扫描抓不到它内部的 fastdom。
+    // fastdom 及其扩展都是纯 CommonJS（IIFE，无 ESM default export），不预构建会被
+    // 浏览器当 ESM 直接加载，报 "does not provide an export named 'default'" 导致整站白屏。
+    optimizeDeps: {
+      include: ['fastdom', 'fastdom/extensions/fastdom-promised.js'],
+    },
   },
 
   themeConfig: {
@@ -158,9 +227,10 @@ export default withMermaid(defineConfig({
     nav: buildNav(),
 
     // ⬇️ 文档左侧栏 - 从 CONTENT_DIRS 自动生成
-    // 新增/删除笔记或修改标题后无需手动更新 sidebar
+    // 新增/删除笔记或修改标题后无需手动更新 sidebar；
+    // 需要调整顺序或分组时，编辑对应目录的 order.json。
     sidebar: Object.fromEntries(
-      CONTENT_DIRS.map(d => [`/${d.dir}/`, [autoSidebar(d)]])
+      CONTENT_DIRS.map(d => [`/${d.dir}/`, autoSidebar(d)])
     )
   },
 
@@ -186,6 +256,8 @@ export default withMermaid(defineConfig({
         }
         return defaultRenderer(tokens, idx, options, env, self);
       }
-    }
+    },
+    // 启用数学公式渲染，详情见 https://vitepress.dev/zh/guide/markdown#math-equations
+    math: true
   }
 }))

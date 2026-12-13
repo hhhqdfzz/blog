@@ -4,7 +4,7 @@ alias: [nvidia-driver]
 os: [Windows, Linux]
 category: [Development]
 tags: [Graphics Driver, Driver, GPU] 
-description: NVIDIA 显卡驱动。
+description: NVIDIA 显卡驱动
 ---
 
 # {{ $frontmatter.title }}
