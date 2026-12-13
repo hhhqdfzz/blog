@@ -92,9 +92,9 @@ HKCU\Software\Python\Astral\CPython3.12.16
 若要临时强制 uv 使用系统 Python，请在相应 uv 命令中使用 `--no-managed-python`选项。
 
 ### 相关命令：`uv python`
-
-::: details uv python
 ```bash
+  uv python
+
   管理 Python 版本和安装。
   更多信息：https://docs.astral.sh/uv/reference/cli/#uv-python。
 
@@ -123,7 +123,6 @@ HKCU\Software\Python\Astral\CPython3.12.16
 
     uv python dir
 ```
-:::
 
 
 ## uv 轻量级工作流
@@ -227,8 +226,9 @@ uv tree
 
 #### 像应用软件一样使用的包
 相当于 pipx。
-::: details uv tool
 ```bash
+  uv tool
+
   安装和运行由 Python 软件包提供的命令。
   更多信息：https://docs.astral.sh/uv/reference/cli/#uv-tool。
 
@@ -257,7 +257,6 @@ uv tree
 
     uv tool dir
 ```
-:::
 
 ### 运行脚本或命令
 ```bash
@@ -283,8 +282,9 @@ uv sync
 
 
 ## 清理类工作：`uv cache`
-::: details uv cache
 ```bash
+  uv cache
+
   Manage uv's global cache directory.
   More information: https://docs.astral.sh/uv/reference/cli/#uv-cache.
 
@@ -316,4 +316,3 @@ uv sync
 
     uv cache clean --verbose
 ```
-:::
