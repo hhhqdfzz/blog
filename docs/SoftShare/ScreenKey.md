@@ -15,7 +15,7 @@ description: 在屏幕上显示按键
 
 | 适用系统 | 类型 | 标签 |
 | --- | --- | --- |
-| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }}
+| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }} |
 
 ---
 

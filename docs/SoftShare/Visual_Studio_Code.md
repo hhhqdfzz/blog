@@ -15,7 +15,15 @@ description: 代码编辑器
 
 | 适用系统 | 类型 | 标签 |
 | --- | --- | --- |
-| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }}
+| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }} |
+
+---
+
+## 设置
+### 取消语法高亮复制
+将设置中的 `editor.copyWithSyntaxHighlighting` 设为 `false`。如果为 `true`，在编辑器中复制的代码，粘贴后是下图的样子：
+
+![带语法高亮的复制的粘贴结果](assets/vscode-2.png)
 
 ## AI 功能 Copilot
 Ctrl + Alt + I 打开对话面板，Ctrl + I 打开内联聊天。

@@ -17,7 +17,9 @@ description: 代理工具
 
 | 适用系统 | 类型 | 标签 |
 | --- | --- | --- |
-| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }}
+| {{ $frontmatter.os.join(', ') }} | {{ $frontmatter.category.join(', ') }} | {{ $frontmatter.tags.join(', ') }} |
+
+---
 
 ::: danger 免责声明
 代理工具只是为了访问网站的方便，若因查看本文档而利用这一点从事任何违法活动，笔者不承担任何责任！！！
